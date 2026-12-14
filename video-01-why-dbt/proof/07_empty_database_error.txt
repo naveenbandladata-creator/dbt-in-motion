@@ -1,0 +1,30 @@
+$ dbt build   # against an EMPTY database
+       dbt 2.0.19
+   Loading ../../../../../../tmp/empty/profiles.yml
+    Failed model main.stg_matches (view) [1 of 8 in 1.01s]
+   Skipped test  not_null_stg_matches_season (models/staging/stg_matches.yml:7:22) [3 of 8]
+   Skipped test  unique_stg_matches_match_id (models/staging/stg_matches.yml:5:22) [4 of 8]
+   Skipped test  not_null_stg_matches_match_id (models/staging/stg_matches.yml:5:30) [5 of 8]
+    Failed model main.stg_deliveries (view) [2 of 8 in 1.01s]
+   Skipped model main.team_season_runs (table) [6 of 8]
+   Skipped test  not_null_team_season_runs_runs (models/marts/team_season_runs.yml:7:22) [7 of 8]
+   Skipped test  not_null_team_season_runs_team (models/marts/team_season_runs.yml:5:22) [8 of 8]
+
+=================== Errors and Warnings ====================
+[error] [DbDriverFailed (dbt1308)]: Database Error in model stg_matches (target/run/ipl/models/staging/stg_matches.sql)
+  Catalog Error: Table with name "raw.matches" does not exist because schema "raw" does not exist.
+  
+  LINE 6: from "empty"."raw"."matches"
+               ^
+  (in run/ipl/models/staging/stg_matches.sql)
+[error] [DbDriverFailed (dbt1308)]: Database Error in model stg_deliveries (target/run/ipl/models/staging/stg_deliveries.sql)
+  Catalog Error: Table with name "raw.deliveries" does not exist because schema "raw" does not exist.
+  
+  LINE 6: from "empty"."raw"."deliveries"
+               ^
+  (in run/ipl/models/staging/stg_deliveries.sql)
+
+==================== Execution Summary =====================
+Finished 'build' with 2 errors for target 'dev' [1.3s]
+Processed: 3 models | 5 tests
+Summary: 8 total | 2 error | 6 skipped

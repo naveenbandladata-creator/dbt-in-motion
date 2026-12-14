@@ -1,0 +1,6 @@
+$ duckdb warehouse.duckdb < 03_team_season_runs.sql
+Catalog Error: Table with name stg_deliveries does not exist!
+Did you mean "raw.deliveries"?
+
+LINE 3: from stg_deliveries d
+             ^

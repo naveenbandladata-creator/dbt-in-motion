@@ -1,0 +1,3 @@
+$ python load_raw.py data/json warehouse.duckdb
+matches 1243 deliveries 295732 seasons (datetime.date(2008, 4, 18), datetime.date(2026, 5, 31))
+took 3.9 s

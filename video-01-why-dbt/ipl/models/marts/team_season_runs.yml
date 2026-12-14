@@ -1,0 +1,7 @@
+models:
+  - name: team_season_runs
+    columns:
+      - name: team
+        data_tests: [not_null]
+      - name: runs
+        data_tests: [not_null]

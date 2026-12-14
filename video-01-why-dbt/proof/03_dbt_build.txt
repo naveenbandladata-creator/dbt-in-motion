@@ -1,0 +1,16 @@
+$ dbt build
+       dbt 2.0.19
+   Loading profiles.yml
+ Succeeded model main.stg_deliveries (view) [2 of 8 in 0.02s]
+ Succeeded model main.stg_matches (view) [1 of 8 in 0.02s]
+    Passed test  not_null_stg_matches_match_id [5 of 8 in 0.01s]
+    Passed test  not_null_stg_matches_season [4 of 8 in 0.01s]
+    Passed test  unique_stg_matches_match_id [3 of 8 in 0.01s]
+ Succeeded model main.team_season_runs (table) [6 of 8 in 0.03s]
+    Passed test  not_null_team_season_runs_runs [7 of 8 in 0.00s]
+    Passed test  not_null_team_season_runs_team [8 of 8 in 0.00s]
+
+==================== Execution Summary =====================
+Finished 'build' successfully for target 'dev' [358ms]
+Processed: 3 models | 5 tests
+Summary: 8 total | 8 success

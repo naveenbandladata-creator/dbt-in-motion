@@ -1,0 +1,7 @@
+models:
+  - name: stg_matches
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: season
+        data_tests: [not_null]
