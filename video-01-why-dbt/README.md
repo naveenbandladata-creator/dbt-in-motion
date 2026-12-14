@@ -1,8 +1,30 @@
-# Episode 1: Why dbt
+# Episode 1: What is dbt (and why it exists)
 
 Video: (link added when the episode goes public) · Series: dbt in Motion · Data: IPL ball-by-ball data from [Cricsheet](https://cricsheet.org)
 
 Every command and output below is copied from a real run (dbt 2.0.19, DuckDB 1.5.4). The full logs are in [`proof/`](proof/).
+
+## 0. One row, one question
+
+In this data, one row is one ball:
+
+```
+│ batting_team │ over_no │ ball │    batter     │     bowler     │ runs_total │
+│ Punjab Kings │ 0       │ 2    │ Priyansh Arya │ Mohammed Siraj │ 4          │
+```
+
+(Cricsheet counts overs from 0, so `over_no 0` is the first over.)
+
+There are 295,732 rows like this. Say your manager asks which team scored the most runs in 2025. No single row can answer that. You have to take every ball Punjab Kings faced in 2025 and add them up:
+
+```
+│ deliveries │ matches │ runs │
+│ 2032       │ 18      │ 3262 │
+```
+
+Do that for every team and every season and you get a small table (166 rows) that answers the question. Turning raw rows into useful tables like this is called **transformation**, and that's the job dbt does. Full output: [`proof/08_raw_rows_to_one_row.txt`](proof/08_raw_rows_to_one_row.txt).
+
+Picture a kitchen. Groceries arriving at the back door is **extract + load** (E, L). Cooking is **transform** (T). The plated dish is the useful table. dbt only works in the kitchen.
 
 ## 1. Get the raw data in (E + L, not dbt)
 

@@ -10,6 +10,6 @@ Main version: **dbt v2**. dbt Core v1 is used where v2 doesn't support something
 
 | Ep | Title | Folder |
 |---|---|---|
-| 1 | Why dbt | [video-01-why-dbt](video-01-why-dbt/) |
+| 1 | What is dbt (and why it exists) | [video-01-why-dbt](video-01-why-dbt/) |
 
 More episodes are added as they're published.

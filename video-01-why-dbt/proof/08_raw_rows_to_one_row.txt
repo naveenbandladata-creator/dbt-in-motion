@@ -1,0 +1,14 @@
+$ duckdb warehouse.duckdb   # one ball = one row
+┌──────────────┬─────────┬──────┬───────────────┬────────────────┬────────────┐
+│ batting_team │ over_no │ ball │    batter     │     bowler     │ runs_total │
+├──────────────┼─────────┼──────┼───────────────┼────────────────┼────────────┤
+│ Punjab Kings │ 0       │ 1    │ Priyansh Arya │ Mohammed Siraj │ 0          │
+│ Punjab Kings │ 0       │ 2    │ Priyansh Arya │ Mohammed Siraj │ 4          │
+│ Punjab Kings │ 0       │ 3    │ Priyansh Arya │ Mohammed Siraj │ 4          │
+└──────────────┴─────────┴──────┴───────────────┴────────────────┴────────────┘
+-- every ball Punjab Kings faced in 2025, added up
+┌────────────┬─────────┬──────┐
+│ deliveries │ matches │ runs │
+├────────────┼─────────┼──────┤
+│ 2032       │ 18      │ 3262 │
+└────────────┴─────────┴──────┘
